@@ -1,0 +1,1 @@
+import'./globals.css';export const metadata={title:'EduPath XI v2.4',description:'Academic Placement and CBT'};export default function RootLayout({children}:{children:React.ReactNode}){return<html lang="id"><body>{children}</body></html>}
