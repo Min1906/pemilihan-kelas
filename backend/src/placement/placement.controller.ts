@@ -145,7 +145,7 @@ export class PlacementController {
     }
 
     // 6. Simpan Hasil Penempatan ke Database
-    await this.prisma.$transaction(async (tx) => {
+    await this.prisma.$transaction(async (tx: any) => {
       for (const s of students) {
         const pkgId = assigned.get(s.id);
         const cls = pkgId ? packages.find((p) => p.id === pkgId)?.class : null;
@@ -412,7 +412,7 @@ export class PlacementController {
   @Post('move')
   async move(@Body() b: { studentId: number; classId: number; reason: string }) {
     if (!b.reason?.trim()) throw new BadRequestException('Alasan pemindahan wajib diisi');
-    return this.prisma.$transaction(async (tx) => {
+    return this.prisma.$transaction(async (tx: any) => {
       const cls = await tx.schoolClass.findUniqueOrThrow({
         where: { id: b.classId },
         include: { _count: { select: { placedStudents: true } } },
